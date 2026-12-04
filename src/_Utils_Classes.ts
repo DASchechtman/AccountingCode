@@ -342,7 +342,7 @@ class GoogleSheetTabs {
             if (new_row === 'break') { 
                 break 
             }
-            else if (typeof new_row !== 'string' && new_row != null) { 
+            else if (new_row !== 'continue' && new_row != null) { 
                 this.WriteRow(i, new_row) 
             }
         }

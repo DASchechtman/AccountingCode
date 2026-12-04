@@ -48,6 +48,8 @@ function __SSDAR_UpdateLoanTab(loan_tab: GoogleSheetTabs, who: string, BudgetLef
 
     for (let i = 0; i < loan_tab.NumberOfRows(); i++) {
         const ROW = loan_tab.GetRow(i)!
+        const TODAY_DATE = __Util_CreateDateString(new Date())
+        let charge_msg = ''
         
         if (new_row.length === 0) {
             new_row.length = ROW.length
@@ -56,15 +58,17 @@ function __SSDAR_UpdateLoanTab(loan_tab: GoogleSheetTabs, who: string, BudgetLef
 
         if (REMAINING_BUDGET < 0 && ROW[CHARGES_INDEX] === "") {
             ROW[CHARGES_INDEX] = REMAINING_BUDGET
+            charge_msg = `Added charge of $${REMAINING_BUDGET} - ${TODAY_DATE}`
             found_empty_cell = true
         }
         else if (REMAINING_BUDGET > 0 && ROW[PAYMENT_INDEX] === "") {
             ROW[PAYMENT_INDEX] = REMAINING_BUDGET
+            charge_msg = `Added payment of $${REMAINING_BUDGET} - ${TODAY_DATE}`
             found_empty_cell = true
         }
 
         if (found_empty_cell) {
-            ROW[NOTE_INDEX] = "Auto-Pay from leftover spend"
+            ROW[NOTE_INDEX] = charge_msg
             loan_tab.OverWriteRow(ROW)
             break 
         }
