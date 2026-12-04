@@ -12,6 +12,7 @@ function __SSDAR_StoreData(spending_tab_name: string): [string, () => number] {
     let total_spent = 0
 
     SPENDING_TAB.ForEachRow((row, i) => {
+        if (row.every(cell => cell === "")) { return 'continue' }
         CSV.push(row.filter(n => n !== "").join("<->"))
         const COST = Number(row[PURCHASE_ATM_INDEX])
 
