@@ -363,7 +363,7 @@ class GoogleSheetTabs {
         const LONGEST_ROW = this.FindLongestRowLength()
         for (let i = 0; i < this.data.length; i++) {
             while (this.data[i].length < LONGEST_ROW) {
-                this.data[i].push((""))
+                this.data[i].push(new GoogleTabCell(""))
             }
         }
     }
