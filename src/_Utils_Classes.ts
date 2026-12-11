@@ -1,65 +1,3 @@
-class PayDay {
-    private pay_out_amt: number;
-    private pay_date: Date;
-    private ShouldPayOut: CheckPayOut;
-    private months: string[]
-    private day_inc = 7;
-    private total_days = 0;
-
-    constructor(pay_out_amt: number, pay_date: Date, ShouldPayOut: CheckPayOut) {
-        this.pay_out_amt = pay_out_amt;
-        this.ShouldPayOut = ShouldPayOut;
-        this.pay_date = new Date(pay_date);
-        this.months = MONTHS
-    }
-
-    public SetPayoutDate(PayOutDate: (date: Date) => Date) {
-        this.pay_date = PayOutDate(this.pay_date);
-    }
-
-    public SetPayoutAmount(pay_out_amt: number) {
-        this.pay_out_amt = pay_out_amt;
-    }
-
-    public SetPayoutCheck(ShouldPayOut: CheckPayOut) {
-        this.ShouldPayOut = ShouldPayOut;
-    }
-
-    public PayOut() {
-        let pay_amt = this.pay_out_amt;
-        const SHOULD_PAY = this.ShouldPayOut({
-            date: this.pay_date,
-            total_days: this.total_days,
-            inc: this.day_inc,
-            pay_month: this.PayMonth()
-        })
-
-        if (!SHOULD_PAY) {
-            pay_amt = 0;
-        }
-
-        this.pay_date.setUTCDate(this.pay_date.getUTCDate() + this.day_inc);
-        this.total_days += this.day_inc;
-        return pay_amt;
-    }
-
-    public PayMonth() {
-        return this.months[this.GetMonthIndex()];
-    }
-
-    public GetDate() {
-        return new Date(this.pay_date.getTime())
-    }
-
-    private GetMonthIndex() {
-        let month = this.pay_date.getUTCMonth();
-        const MONTH_DAY = this.pay_date.getUTCDate();
-        if (MONTH_DAY >= 28) {
-            month = (month + 1) % this.months.length;
-        }
-        return month
-    }
-}
 
 class GoogleTabCell {
     private original_value: DataArrayItem
@@ -425,7 +363,7 @@ class GoogleSheetTabs {
         const LONGEST_ROW = this.FindLongestRowLength()
         for (let i = 0; i < this.data.length; i++) {
             while (this.data[i].length < LONGEST_ROW) {
-                this.data[i].push(new GoogleTabCell(""))
+                this.data[i].push((""))
             }
         }
     }
